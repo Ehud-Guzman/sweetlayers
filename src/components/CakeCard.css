@@ -1,0 +1,91 @@
+.cake-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.cake-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.cake-card-photo {
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cake-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.cake-card:hover .cake-image {
+  transform: scale(1.05);
+}
+
+.cake-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.cake-card:hover .cake-card-overlay {
+  opacity: 1;
+}
+
+.overlay-btn {
+  font-size: 13px;
+  padding: 10px 22px;
+}
+
+.cake-card-body {
+  padding: 18px;
+}
+
+.cake-card-name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--brown);
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.cake-card-desc {
+  font-size: 13px;
+  color: var(--brown-light);
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.cake-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cake-card-price {
+  font-size: 13px;
+  color: var(--brown-light);
+}
+
+.cake-card-price strong {
+  color: var(--primary);
+  font-size: 15px;
+}
+
+.cake-order-btn {
+  font-size: 13px;
+  padding: 8px 18px;
+}

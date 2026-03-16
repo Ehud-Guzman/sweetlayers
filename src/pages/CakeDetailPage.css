@@ -1,0 +1,150 @@
+.detail-page { padding: 40px 0 80px; }
+.back-btn {
+  background: none;
+  border: 1.5px solid var(--border);
+  color: var(--brown-light);
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 32px;
+  transition: all var(--transition);
+}
+.back-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.detail-photo {
+  border-radius: var(--radius-lg);
+  height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.detail-emoji { font-size: 140px; animation: float 4s ease-in-out infinite; }
+.detail-photo-badge {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background: rgba(255,255,255,0.9);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.detail-info { display: flex; flex-direction: column; gap: 0; }
+.detail-cat-tag {
+  display: inline-block;
+  background: var(--caramel-light);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  width: fit-content;
+  margin-bottom: 12px;
+}
+.detail-name {
+  font-family: var(--font-display);
+  font-size: 34px;
+  color: var(--brown);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+.detail-price { font-size: 16px; color: var(--brown-light); margin-bottom: 14px; }
+.detail-price strong { font-size: 24px; color: var(--primary); }
+.detail-desc { font-size: 15px; color: var(--brown-light); line-height: 1.7; margin-bottom: 24px; }
+
+.detail-section { margin-bottom: 22px; }
+.detail-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.size-grid { display: flex; gap: 10px; flex-wrap: wrap; }
+.size-btn {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  cursor: pointer;
+  text-align: center;
+  transition: all var(--transition);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 90px;
+}
+.size-btn strong { font-size: 15px; color: var(--brown); display: block; }
+.size-btn span { font-size: 11px; color: var(--brown-light); }
+.size-btn .size-price { font-size: 12px; color: var(--primary); font-weight: 700; }
+.size-btn:hover, .size-btn.active {
+  border-color: var(--primary);
+  background: var(--caramel-light);
+}
+.size-btn.active strong { color: var(--primary); }
+
+.flavour-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.flavour-pill {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  color: var(--brown-light);
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.flavour-pill:hover, .flavour-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.detail-summary {
+  background: var(--bg-pink);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.summary-row span { color: var(--brown-light); }
+.summary-row strong { color: var(--brown); }
+.summary-total { border-top: 1px solid var(--border); padding-top: 8px; margin-top: 4px; }
+.summary-total strong { font-size: 18px; color: var(--primary); }
+
+.detail-actions { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.detail-action-btn { width: 100%; padding: 15px; font-size: 15px; justify-content: center; gap: 8px; }
+.detail-note { font-size: 12px; color: var(--brown-light); text-align: center; }
+
+@media (max-width: 768px) {
+  .detail-grid { grid-template-columns: 1fr; gap: 28px; }
+  .detail-photo { height: 280px; }
+  .detail-emoji { font-size: 100px; }
+  .detail-name { font-size: 26px; }
+}
