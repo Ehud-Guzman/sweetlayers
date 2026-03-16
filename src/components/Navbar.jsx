@@ -6,10 +6,10 @@ export default function Navbar({ onNavigate, currentPage }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navLinks = [
-    { label: "Home",      page: "home"  },
-    { label: "Our Cakes", page: "home", anchor: "#cakes"      },
-    { label: "How It Works", page: "home", anchor: "#how"     },
-    { label: "Contact",   page: "home", anchor: "#contact"    },
+    { label: "Home", page: "home" },
+    { label: "Our Cakes", page: "home", anchor: "#cakes" },
+    { label: "How It Works", page: "home", anchor: "#how" },
+    { label: "Contact", page: "home", anchor: "#contact" },
   ];
 
   const handleLink = (link) => {
@@ -27,7 +27,10 @@ export default function Navbar({ onNavigate, currentPage }) {
   };
 
   const openWhatsApp = () => {
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=Hi!%20I'd%20like%20to%20order%20a%20cake.`, "_blank");
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=Hi!%20I'd%20like%20to%20order%20a%20cake.`,
+      "_blank"
+    );
   };
 
   return (
@@ -37,6 +40,16 @@ export default function Navbar({ onNavigate, currentPage }) {
           {SHOP_NAME}<span className="logo-accent">.</span>
         </button>
 
+        {/* Hamburger Button */}
+        <button
+          className={`hamburger ${menuOpen ? "open" : ""}`}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
+        >
+          <span /><span /><span />
+        </button>
+
+        {/* Nav Links */}
         <ul className={`nav-links ${menuOpen ? "open" : ""}`}>
           {navLinks.map((link) => (
             <li key={link.label}>
@@ -45,19 +58,13 @@ export default function Navbar({ onNavigate, currentPage }) {
           ))}
         </ul>
 
+        {/* Desktop Actions */}
         <div className="nav-actions">
           <button className="btn btn-primary nav-order" onClick={() => onNavigate("order")}>
             Order Now
           </button>
           <button className="btn btn-whatsapp nav-wa" onClick={openWhatsApp}>
             <WhatsAppIcon /> WhatsApp
-          </button>
-          <button
-            className={`hamburger ${menuOpen ? "open" : ""}`}
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
-          >
-            <span /><span /><span />
           </button>
         </div>
       </div>
