@@ -116,3 +116,23 @@
 @media (max-width: 480px) {
   .nav-order { display: none; }
 }
+
+/* hide desktop actions on mobile */
+@media (max-width: 768px) {
+  .nav-actions {
+    display: none;
+  }
+
+  /* show mobile buttons inside menu */
+  .mobile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .mobile-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+}

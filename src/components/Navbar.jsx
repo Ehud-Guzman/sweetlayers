@@ -34,41 +34,50 @@ export default function Navbar({ onNavigate, currentPage }) {
   };
 
   return (
-    <nav className="navbar">
-      <div className="navbar-inner">
-        <button className="nav-logo" onClick={() => onNavigate("home")}>
-          {SHOP_NAME}<span className="logo-accent">.</span>
+<nav className="navbar">
+  <div className="navbar-inner">
+    <button className="nav-logo" onClick={() => onNavigate("home")}>
+      {SHOP_NAME}<span className="logo-accent">.</span>
+    </button>
+
+    {/* Hamburger Button */}
+    <button
+      className={`hamburger ${menuOpen ? "open" : ""}`}
+      onClick={() => setMenuOpen(!menuOpen)}
+      aria-label="Toggle menu"
+    >
+      <span /><span /><span />
+    </button>
+
+    {/* Nav Links */}
+    <ul className={`nav-links ${menuOpen ? "open" : ""}`}>
+      {navLinks.map((link) => (
+        <li key={link.label}>
+          <button onClick={() => handleLink(link)}>{link.label}</button>
+        </li>
+      ))}
+      {/* Mobile actions inside menu */}
+      <li className="mobile-actions">
+        <button className="btn btn-primary" onClick={() => onNavigate("order")}>
+          Order Now
         </button>
-
-        {/* Hamburger Button */}
-        <button
-          className={`hamburger ${menuOpen ? "open" : ""}`}
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-        >
-          <span /><span /><span />
+        <button className="btn btn-whatsapp" onClick={openWhatsApp}>
+          <WhatsAppIcon /> WhatsApp
         </button>
+      </li>
+    </ul>
 
-        {/* Nav Links */}
-        <ul className={`nav-links ${menuOpen ? "open" : ""}`}>
-          {navLinks.map((link) => (
-            <li key={link.label}>
-              <button onClick={() => handleLink(link)}>{link.label}</button>
-            </li>
-          ))}
-        </ul>
-
-        {/* Desktop Actions */}
-        <div className="nav-actions">
-          <button className="btn btn-primary nav-order" onClick={() => onNavigate("order")}>
-            Order Now
-          </button>
-          <button className="btn btn-whatsapp nav-wa" onClick={openWhatsApp}>
-            <WhatsAppIcon /> WhatsApp
-          </button>
-        </div>
-      </div>
-    </nav>
+    {/* Desktop Actions */}
+    <div className="nav-actions">
+      <button className="btn btn-primary nav-order" onClick={() => onNavigate("order")}>
+        Order Now
+      </button>
+      <button className="btn btn-whatsapp nav-wa" onClick={openWhatsApp}>
+        <WhatsAppIcon /> WhatsApp
+      </button>
+    </div>
+  </div>
+</nav>
   );
 }
 
